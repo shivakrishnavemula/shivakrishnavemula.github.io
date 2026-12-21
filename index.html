@@ -4,225 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vemula Shiva Krishna – Civil Engineer</title>
-<meta name="description" content="Portfolio website of Vemula Shiva Krishna, a Civil Engineering undergraduate. Featuring an interactive 3D wireframe of a building frame, tower crane, and arch bridge, along with skills, projects, certifications, education, and contact links.">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio website of Vemula Shiva Krishna, a Civil Engineering undergraduate with a Diploma in Civil Engineering. Features a 3D wireframe of a building frame, tower crane, and arch bridge in a blue theme.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bk:#0A0A0A;--bk2:#141414;--bk3:#1C1C1C;
-  --rd:#D90429;--gd:#FF4D4D;--wh:#F5F5F5;--mu:#9C9C9C;--ln:#2C2C2C;
-  color-scheme:dark;box-sizing:border-box;
+  --bk:#060A14;
+  --bk2:#0D1526;
+  --bl:#0066FF;
+  --cy:#38BDF8;
+  --wh:#F0F6FC;
+  --mu:#94A3B8;
+  --ln:#1E293B;
+  color-scheme:dark;
+  box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px)
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem;background:var(--bk)}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;background:var(--bk)}
 body{margin:0;background:transparent;color:var(--wh);font:400 1rem/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3,h4{font-family:Oswald,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;line-height:1;margin:0}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;line-height:1;margin:0}
 a{color:inherit}
-button{font-family:inherit;color:inherit;cursor:pointer}
-
-/* Top Scroll Progress Bar */
-.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--rd),var(--gd));transform:scaleX(0);transform-origin:0 50%;z-index:60}
-
-/* Navigation */
-nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;background:linear-gradient(#0A0A0AF0,#0A0A0A88);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff08}
-nav b{font-family:Oswald,sans-serif;letter-spacing:.18em;color:var(--gd);font-size:1.15rem}
-nav div{display:flex;gap:1.35rem;font-size:.85rem}
-nav a{text-decoration:none;color:var(--mu);position:relative;padding-bottom:4px;transition:color .25s}
-nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--gd);transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
-nav a:hover,nav a.active{color:var(--wh)}
-nav a.active::after,nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--bl),var(--cy));transform:scaleX(0);transform-origin:0 50%;z-index:50}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.25rem;background:linear-gradient(#060A14EE,#060A1400)}
+nav b{font-family:Oswald,sans-serif;letter-spacing:.15em;color:var(--cy)}
+nav div{display:flex;gap:1.25rem;font-size:.85rem}
+nav a{text-decoration:none;color:var(--mu);transition:.2s}
+nav a:hover{color:var(--cy)}
 @media(max-width:44rem){nav div a:nth-child(n+4){display:none}}
-
-/* 3D Canvas Background */
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;cursor:grab}
-#bg:active{cursor:grabbing}
-
-/* Floating Surveying HUD (Bottom Left) */
-.hud-elev{
-  position:fixed;left:1.25rem;bottom:1.25rem;z-index:45;
-  background:#0A0A0ACC;backdrop-filter:blur(8px);
-  border:1px solid var(--ln);border-left:3px solid var(--rd);
-  padding:.55rem .85rem;font:500 .75rem/1.3 "Inter",monospace;
-  letter-spacing:.08em;color:var(--mu);pointer-events:none;
-}
-.hud-elev b{color:var(--gd);font-weight:600;margin-right:.35rem}
-.hud-elev span{color:var(--wh)}
-@media(max-width:48rem){.hud-elev{display:none}}
-
-/* Interactive 3D Controls (Bottom Right) */
-.cam-hud{
-  position:fixed;right:1.25rem;bottom:1.25rem;z-index:45;
-  display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;
-  background:#0A0A0ACC;backdrop-filter:blur(8px);
-  border:1px solid var(--ln);padding:.35rem;border-radius:4px;
-}
-.cam-btn{
-  background:transparent;border:1px solid transparent;color:var(--mu);
-  padding:.35rem .65rem;font:600 .72rem Oswald,sans-serif;letter-spacing:.12em;
-  text-transform:uppercase;border-radius:2px;transition:.2s;
-}
-.cam-btn:hover{color:var(--wh);border-color:var(--ln)}
-.cam-btn.active{background:var(--rd);color:#fff;border-color:var(--rd)}
-.cam-sep{width:1px;height:18px;background:var(--ln);margin:0 .15rem}
-@media(max-width:48rem){
-  .cam-hud{left:50%;right:auto;transform:translateX(-50%);bottom:.75rem;justify-content:center;width:max-content;max-width:94vw}
-  .cam-btn{padding:.3rem .5rem;font-size:.68rem}
-}
-
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 .mq,main,footer{position:relative;z-index:1}
-
-/* Hero Section */
-.hero{height:135vh;position:relative;z-index:1;pointer-events:none}
+.hero{height:145vh;position:relative;z-index:1}
 .stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr;align-items:center;padding:0 5vw;overflow:hidden}
-.stick::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#0A0A0AE6 0,#0A0A0A80 42%,transparent 80%),
-             repeating-linear-gradient(0deg,transparent 0 59px,#ffffff06 59px 60px),
-             repeating-linear-gradient(90deg,transparent 0 59px,#ffffff06 59px 60px)
-}
-.hl{position:relative;z-index:1;pointer-events:auto;max-width:44rem}
-.tag{color:var(--gd);letter-spacing:.28em;font-size:.8rem;text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
-.tag::before{content:"";width:24px;height:2px;background:var(--rd)}
-h1{font-size:clamp(3.2rem,10vw,8rem);font-weight:700;margin:1rem 0}
-h1 span{color:transparent;-webkit-text-stroke:2px var(--gd)}
-.lead{max-width:32rem;color:#C8C8C8;font-size:1.1rem}
-.drag-tip{margin-top:.85rem;font-size:.75rem;color:var(--mu);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
-.drag-tip::before{content:"↔";color:var(--gd);font-size:.95rem}
+.stick::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060A14E6 0,#060A1480 45%,transparent 80%),repeating-linear-gradient(0deg,transparent 0 59px,#38BDF80A 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,#38BDF80A 59px 60px)}
+.tag{color:var(--cy);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
+h1{font-size:clamp(3rem,9vw,7.5rem);font-weight:700;margin:1rem 0}
+h1 span{color:transparent;-webkit-text-stroke:2px var(--cy)}
+.lead{max-width:34rem;color:var(--mu);font-size:1.1rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.btn{padding:.8rem 1.5rem;border:1.5px solid var(--gd);text-decoration:none;font-family:Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;transition:.3s;background:transparent}
-.btn.f{background:var(--rd);border-color:var(--rd)}
-.btn:hover{background:var(--gd);color:#000;border-color:var(--gd);transform:translateY(-3px)}
+.btn{padding:.8rem 1.5rem;border:1.5px solid var(--cy);text-decoration:none;font-family:Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;transition:.3s}
+.btn.f{background:var(--bl);border-color:var(--bl);color:#fff}
+.btn:hover{background:var(--cy);color:#060A14;border-color:var(--cy);transform:translateY(-3px)}
+.hl{position:relative;z-index:1}
 .hint{position:absolute;bottom:1.5rem;left:50%;translate:-50% 0;color:var(--mu);font-size:.75rem;letter-spacing:.3em;animation:b 2s infinite;z-index:2}
 @keyframes b{50%{translate:-50% 8px}}
-@media(max-width:44rem){.stick{padding-top:5rem}.hint{display:none}}
-
-/* Main Sections */
-main section{background:#0A0A0AD6;backdrop-filter:blur(4px);padding:5.5rem 5vw;border-top:1px solid var(--ln);max-width:78rem;margin:0 auto}
-.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.25rem;flex-wrap:wrap}
-.sh::after{content:"";flex:1;min-width:3rem;height:1px;background:linear-gradient(90deg,var(--gd),transparent)}
+@media(max-width:44rem){.stick{padding-top:5rem}}
+main section{background:#060A14C8;padding:5.5rem 5vw;border-top:1px solid var(--ln);max-width:78rem;margin:0 auto}
+.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.75rem}
+.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--cy),transparent)}
 h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:700}
-
-/* Scroll Reveal */
-.rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
-
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
 @media(max-width:44rem){.two{grid-template-columns:1fr}}
-.ab p{font-size:1.12rem;color:#D4D4D4;margin-top:0;max-width:48rem}
-
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin-top:2.25rem}
-.stat{border:1px solid var(--ln);padding:1.25rem;background:var(--bk2);position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
-.stat:hover{border-color:var(--gd);transform:translateY(-3px)}
-.stat b{display:block;font:700 2.8rem Oswald,sans-serif;color:var(--gd)}
+.ab p{font-size:1.1rem;color:#CBD5E1;margin-top:0;max-width:48rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin-top:2rem}
+.stat{border:1px solid var(--ln);padding:1.25rem;background:var(--bk2)}
+.stat b{display:block;font:700 2.6rem Oswald,sans-serif;color:var(--cy)}
 .stat span{color:var(--mu);font-size:.85rem}
-
-/* Marquee */
 .mq{overflow:hidden;border-block:1px solid var(--ln);padding:1rem 0;background:var(--bk2)}
-.mq div{display:flex;gap:3rem;width:max-content;animation:m 30s linear infinite;font:600 1.25rem Oswald,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--mu)}
-.mq em{color:var(--rd);font-style:normal}
+.mq div{display:flex;gap:3rem;width:max-content;animation:m 32s linear infinite;font:600 1.25rem Oswald,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--mu)}
+.mq em{color:var(--bl);font-style:normal}
 @keyframes m{to{transform:translateX(-50%)}}
-
-/* Interactive Filter Tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
-.tab{
-  background:var(--bk2);border:1px solid var(--ln);color:var(--mu);
-  padding:.5rem 1.1rem;font:600 .8rem Oswald,sans-serif;letter-spacing:.14em;
-  text-transform:uppercase;transition:.25s;
-}
-.tab:hover{border-color:var(--gd);color:var(--wh)}
-.tab.active{background:var(--rd);border-color:var(--rd);color:#fff}
-
-/* Spotlight Cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.15rem}
-.card{
-  --mx:50%;--my:50%;
-  position:relative;border:1px solid var(--ln);padding:1.75rem;
-  background:radial-gradient(360px circle at var(--mx) var(--my),#D9042922,transparent 55%),var(--bk2);
-  transition:border-color .35s,transform .25s ease,box-shadow .35s;
-  transform-style:preserve-3d;
-}
-.card:hover{border-color:var(--gd);box-shadow:0 14px 40px #D9042933}
-.card.proj{cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
-.card.hidden{display:none}
-.card small{color:var(--rd);font:700 .85rem Oswald,sans-serif;letter-spacing:.18em}
-.card h3{font-size:1.35rem;margin:.6rem 0;color:var(--gd)}
-.card p{margin:0;color:#B6B6B6;font-size:.96rem}
-.card-foot{margin-top:1.25rem;display:flex;justify-content:space-between;align-items:center;font:600 .75rem Oswald,sans-serif;letter-spacing:.15em;color:var(--mu);text-transform:uppercase}
-.card.proj:hover .card-foot span{color:var(--gd)}
-
-/* Skill Chips */
-.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}
-.chip{
-  padding:.38rem .75rem;background:var(--bk3);border:1px solid var(--ln);
-  font-size:.82rem;color:#E0E0E0;letter-spacing:.03em;transition:.25s;
-}
-.chip:hover{border-color:var(--gd);color:var(--wh);transform:translateY(-2px);background:#D9042920}
-
-/* Credentials & Education List */
-.ls{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
-.ls li{padding:1.05rem 1.25rem;border-left:3px solid var(--rd);background:var(--bk2);border-top:1px solid #ffffff08;border-right:1px solid #ffffff08;border-bottom:1px solid #ffffff08;transition:transform .25s,border-color .25s}
-.ls li:hover{transform:translateX(6px);border-left-color:var(--gd)}
-.ls b{display:block;color:var(--gd);font-size:1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{border:1px solid var(--ln);padding:1.75rem;background:var(--bk2);transition:.4s}
+.card:hover{border-color:var(--cy);transform:translateY(-6px);box-shadow:0 12px 40px #0066FF44}
+.card small{color:var(--bl);font:700 .85rem Oswald,sans-serif;letter-spacing:.18em}
+.card h3{font-size:1.35rem;margin:.6rem 0;color:var(--cy)}
+.card p{margin:0;color:var(--mu);font-size:.95rem}
+.ls{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.ls li{padding:1rem 1.25rem;border-left:3px solid var(--bl);background:var(--bk2)}
+.ls b{display:block;color:var(--cy);font-size:1.02rem}
 .ls span{color:var(--mu);font-size:.9rem}
-
-/* Contact Section */
-.big{font:700 clamp(1.3rem,4.5vw,2.75rem) Oswald,sans-serif;text-transform:uppercase;word-break:break-word}
-.c-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--ln);padding:.9rem 0;flex-wrap:wrap}
-.c-row a{text-decoration:none;transition:.3s;flex:1}
-.c-row a:hover{color:var(--gd);padding-left:.6rem}
-.c-row small{display:block;color:var(--rd);font-size:.78rem;letter-spacing:.3em}
-.copy-btn{
-  background:var(--bk2);border:1px solid var(--ln);color:var(--mu);
-  padding:.45rem .85rem;font:600 .72rem Oswald,sans-serif;letter-spacing:.14em;
-  text-transform:uppercase;transition:.2s;
-}
-.copy-btn:hover{border-color:var(--gd);color:var(--wh);background:var(--rd)}
-
-/* Project Detail Modal */
-.modal-bg{
-  position:fixed;inset:0;z-index:100;background:#000000CC;backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;padding:1.25rem;
-}
-.modal-bg.open{display:flex}
-.modal{
-  background:#111111;border:1px solid var(--gd);max-width:40rem;width:100%;
-  padding:2rem;position:relative;box-shadow:0 24px 70px #D9042944;
-  max-height:90vh;overflow-y:auto;
-}
-.modal-x{
-  position:absolute;top:1rem;right:1rem;background:transparent;border:1px solid var(--ln);
-  color:var(--mu);width:2.2rem;height:2.2rem;font-size:1.1rem;transition:.2s;
-}
-.modal-x:hover{background:var(--rd);border-color:var(--rd);color:#fff}
-.modal small{color:var(--rd);font:700 .8rem Oswald,sans-serif;letter-spacing:.2em}
-.modal h3{font-size:1.9rem;color:var(--gd);margin:.5rem 0 1rem}
-.modal p{color:#D4D4D4;margin:0 0 1.25rem}
-.modal h4{font-size:.95rem;letter-spacing:.16em;color:var(--wh);margin:1.25rem 0 .5rem}
-.modal ul{margin:0;padding-left:1.2rem;color:#B8B8B8;display:grid;gap:.35rem}
-
-/* Toast Notification */
-.toast{
-  position:fixed;top:4.5rem;right:1.25rem;z-index:120;
-  background:var(--rd);color:#fff;padding:.65rem 1.1rem;
-  font:600 .8rem Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;
-  transform:translateY(-20px);opacity:0;pointer-events:none;transition:.3s;
-}
-.toast.show{transform:translateY(0);opacity:1}
-
-footer{background:#0A0A0A;text-align:center;padding:3rem 1rem 5.5rem;color:var(--mu);font-size:.85rem;border-top:1px solid var(--ln)}
+.big{font:700 clamp(1.3rem,4.5vw,2.7rem) Oswald,sans-serif;text-transform:uppercase;word-break:break-word}
+.big a{text-decoration:none;display:block;border-bottom:1px solid var(--ln);padding:.8rem 0;transition:.3s}
+.big a:hover{color:var(--cy);padding-left:1rem}
+.big small{display:block;color:var(--bl);font-size:.8rem;letter-spacing:.3em}
+footer{background:#060A14;text-align:center;padding:3rem 1rem;color:var(--mu);font-size:.85rem;border-top:1px solid var(--ln)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq div,.hint{animation:none}html{scroll-behavior:auto}}
-:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="bar" id="bar"></div>
-
 <nav>
   <b>VSK</b>
-  <div id="navlinks">
+  <div>
     <a href="#about">About</a>
     <a href="#skills">Toolkit</a>
     <a href="#work">Projects</a>
@@ -232,30 +100,16 @@ footer{background:#0A0A0A;text-align:center;padding:3rem 1rem 5.5rem;color:var(-
   </div>
 </nav>
 
-<div class="hud-elev" aria-hidden="true">
-  <b>ELEV</b><span id="elevVal">+0.00m</span> &nbsp;|&nbsp; <b>SEC</b><span id="secVal">HERO</span>
-</div>
-
-<div class="cam-hud" aria-label="3D Camera Controls">
-  <button class="cam-btn active" data-cam="auto">Auto</button>
-  <button class="cam-btn" data-cam="frame">RCC Frame</button>
-  <button class="cam-btn" data-cam="crane">Crane</button>
-  <button class="cam-btn" data-cam="bridge">Bridge</button>
-  <span class="cam-sep"></span>
-  <button class="cam-btn" id="pauseBtn">Pause Jib</button>
-</div>
-
 <header class="hero" id="hero">
   <div class="stick">
     <div class="hl">
       <div class="tag">Civil Engineer · B.Tech Pursuing 2027 · KPRIT</div>
       <h1>Vemula<br><span>Shiva Krishna</span></h1>
-      <p class="lead">Civil engineering undergraduate with hands-on exposure to surveying, sustainable construction, and civil design tools.</p>
+      <p class="lead">Civil engineering undergraduate focused on surveying, infrastructure planning, sustainable construction, and civil design tools.</p>
       <div class="cta">
         <a class="btn f" href="#work">See my projects</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
-      <div class="drag-tip">Drag anywhere on the background to orbit the 3D site</div>
     </div>
     <div class="hint">SCROLL</div>
   </div>
@@ -269,97 +123,60 @@ footer{background:#0A0A0A;text-align:center;padding:3rem 1rem 5.5rem;color:var(-
 </div>
 
 <main>
-  <section id="about" data-sec="ABOUT">
+  <section id="about">
     <div class="sh rv"><h2>About</h2></div>
     <div class="ab">
-      <p class="rv">Motivated Civil Engineering undergraduate with a Diploma in Civil Engineering and hands-on exposure to engineering surveying, infrastructure planning, sustainable construction, and civil design tools. Proficient in AutoCAD, Civil 3D, QGIS, SketchUp and STAAD Pro, with academic project experience in concrete technology, green building systems and water distribution networks. Demonstrates strong analytical thinking, technical problem-solving, teamwork and a practical approach to construction and infrastructure engineering.</p>
+      <p class="rv">Motivated Civil Engineering undergraduate with a Diploma in Civil Engineering and hands-on exposure to engineering surveying, infrastructure planning, sustainable construction, and civil design tools. Proficient in AutoCAD, Civil 3D, QGIS, SketchUp, and STAAD Pro, with academic project experience in concrete technology, green building systems, and water distribution networks. Demonstrates strong analytical thinking, technical problem-solving, teamwork, and a practical approach to construction and infrastructure engineering.</p>
       <div class="stats rv">
         <div class="stat"><b data-n="8.09" data-d="2">0</b><span>Diploma CGPA</span></div>
         <div class="stat"><b data-n="7.1" data-d="1">0</b><span>CBSE GPA</span></div>
-        <div class="stat"><b data-n="3">0</b><span>Academic Projects</span></div>
-        <div class="stat"><b data-n="4">0</b><span>Certificates &amp; Training</span></div>
+        <div class="stat"><b data-n="3">0</b><span>Academic projects</span></div>
+        <div class="stat"><b data-n="4">0</b><span>Certifications &amp; training</span></div>
       </div>
     </div>
   </section>
 
-  <section id="skills" data-sec="TOOLKIT">
+  <section id="skills">
     <div class="sh rv"><h2>Toolkit</h2></div>
-    <div class="tabs rv" role="tablist" aria-label="Filter toolkit">
-      <button class="tab active" data-skill-filter="all">All</button>
-      <button class="tab" data-skill-filter="software">Software</button>
-      <button class="tab" data-skill-filter="engineering">Engineering</button>
-      <button class="tab" data-skill-filter="strengths">Strengths</button>
-    </div>
-    <div class="cards rv" id="skillCards">
-      <div class="card" data-skill-cat="software">
-        <small>01 · TOOLS</small>
-        <h3>Technical Skills</h3>
-        <div class="chips">
-          <span class="chip">AutoCAD</span><span class="chip">SketchUp</span><span class="chip">QGIS</span>
-          <span class="chip">Civil 3D</span><span class="chip">STAAD Pro</span><span class="chip">MS Office</span>
-          <span class="chip">Canva</span><span class="chip">DaVinci Resolve</span>
-        </div>
+    <div class="cards rv">
+      <div class="card">
+        <h3>Civil &amp; Design Software</h3>
+        <p>AutoCAD · Civil 3D · QGIS · SketchUp · STAAD Pro · MS Office</p>
       </div>
-      <div class="card" data-skill-cat="engineering">
-        <small>02 · DOMAIN</small>
+      <div class="card">
         <h3>Core Competencies</h3>
-        <div class="chips">
-          <span class="chip">Engineering Surveying</span><span class="chip">Concrete Technology</span>
-          <span class="chip">Sustainable Construction</span><span class="chip">Water Distribution Planning</span>
-          <span class="chip">Structural Analysis</span><span class="chip">RCC</span>
-        </div>
+        <p>Engineering Surveying · Concrete Technology · Sustainable Construction · Water Distribution Planning · Structural Analysis · RCC</p>
       </div>
-      <div class="card" data-skill-cat="strengths">
-        <small>03 · EXECUTION</small>
-        <h3>Core Strengths</h3>
-        <div class="chips">
-          <span class="chip">Technical Problem Solving</span><span class="chip">Analytical Thinking</span>
-          <span class="chip">Team Collaboration</span><span class="chip">Communication</span>
-          <span class="chip">Project Coordination</span><span class="chip">Adaptability</span>
-          <span class="chip">Attention to Detail</span>
-        </div>
+      <div class="card">
+        <h3>Creative &amp; Strengths</h3>
+        <p>DaVinci Resolve · Canva · Problem Solving · Analytical Thinking · Team Collaboration · Attention to Detail</p>
       </div>
     </div>
   </section>
 
-  <section id="work" data-sec="PROJECTS">
+  <section id="work">
     <div class="sh rv"><h2>Projects</h2></div>
-    <div class="tabs rv" role="tablist" aria-label="Filter projects">
-      <button class="tab active" data-proj-filter="all">All Projects</button>
-      <button class="tab" data-proj-filter="concrete">Concrete</button>
-      <button class="tab" data-proj-filter="sustainability">Sustainability</button>
-      <button class="tab" data-proj-filter="hydraulics">Hydraulics</button>
-    </div>
-    <div class="cards" id="projCards">
-      <div class="card proj rv" data-proj-cat="concrete" data-id="ewaste" tabindex="0" role="button">
-        <div>
-          <small>TEAM OF 5 · 3 MONTHS</small>
-          <h3>Partial Replacement of Aggregates by Electronic Waste</h3>
-          <p>Investigated the use of recycled electronic waste as partial aggregate replacement in concrete, focusing on sustainable construction practices while considering strength and durability performance.</p>
-        </div>
-        <div class="card-foot"><span>Concrete Tech</span><span>View Details →</span></div>
+    <div class="cards">
+      <div class="card rv">
+        <small>TEAM OF 5 · 3 MONTHS</small>
+        <h3>Partial Replacement of Aggregates by Electronic Waste</h3>
+        <p>Investigated the use of recycled electronic waste as partial aggregate replacement in concrete, focusing on sustainable construction practices while considering strength and durability performance.</p>
       </div>
-      <div class="card proj rv" data-proj-cat="sustainability" data-id="greenroof" tabindex="0" role="button">
-        <div>
-          <small>TEAM OF 3 · 4 MONTHS</small>
-          <h3>Green Roof Building</h3>
-          <p>Studied green roof systems for improved energy efficiency, reduced heat absorption, rainwater management and sustainable urban development.</p>
-        </div>
-        <div class="card-foot"><span>Sustainability</span><span>View Details →</span></div>
+      <div class="card rv">
+        <small>TEAM OF 3 · 4 MONTHS</small>
+        <h3>Green Roof Building</h3>
+        <p>Studied green roof systems for improved energy efficiency, reduced heat absorption, rainwater management, and sustainable urban development.</p>
       </div>
-      <div class="card proj rv" data-proj-cat="hydraulics" data-id="water" tabindex="0" role="button">
-        <div>
-          <small>TEAM OF 4 · 4 MONTHS</small>
-          <h3>Water Distribution System</h3>
-          <p>Planned a potable water distribution network by estimating water demand, developing pipeline layouts, determining pipe sizes and considering pressure requirements for efficient supply.</p>
-        </div>
-        <div class="card-foot"><span>Hydraulics</span><span>View Details →</span></div>
+      <div class="card rv">
+        <small>TEAM OF 4 · 4 MONTHS</small>
+        <h3>Water Distribution System</h3>
+        <p>Planned a potable water distribution network by estimating water demand, developing pipeline layouts, determining pipe sizes, and considering pressure requirements for efficient supply.</p>
       </div>
     </div>
   </section>
 
-  <section id="cert" data-sec="CREDENTIALS">
-    <div class="sh rv"><h2>Credentials &amp; Training</h2></div>
+  <section id="cert">
+    <div class="sh rv"><h2>Credentials &amp; Experience</h2></div>
     <div class="two">
       <ul class="ls rv">
         <li><b>Industrial Trainee — Panchayat Raj Office, Kothagudem</b><span>Industrial Training Certificate</span></li>
@@ -368,14 +185,14 @@ footer{background:#0A0A0A;text-align:center;padding:3rem 1rem 5.5rem;color:var(-
         <li><b>Civil Explorers Event, SHILP 3.0</b><span>Certificate of Merit · ACE Engineering College</span></li>
       </ul>
       <ul class="ls rv">
-        <li><b>Cinematographer &amp; Video Editor</b><span>Vistalensers (Pocket Lens Studio) — Managed planning, visual execution, editing, color grading and collaborative production workflows across multiple short-film projects.</span></li>
-        <li><b>Best Short Film Making Award</b><span>Shortlisted in multiple short film competitions</span></li>
-        <li><b>Khelo KPRIT Football Champions</b><span>District-Level Football Tournament — Certificate of Participation</span></li>
+        <li><b>Cinematographer &amp; Video Editor — Vistalensers (Pocket Lens Studio)</b><span>Managed planning, visual execution, editing, color grading, and collaborative production workflows across multiple short-film projects.</span></li>
+        <li><b>Short Film Recognition</b><span>Best Short Film Making Award · Shortlisted in multiple short film competitions</span></li>
+        <li><b>Athletics</b><span>Khelo KPRIT Football Champions · District-Level Football Tournament Participant</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="edu" data-sec="EDUCATION">
+  <section id="edu">
     <div class="sh rv"><h2>Education</h2></div>
     <div class="two">
       <ul class="ls rv">
@@ -384,363 +201,131 @@ footer{background:#0A0A0A;text-align:center;padding:3rem 1rem 5.5rem;color:var(-
         <li><b>CBSE · 2021</b><span>SR Prime School · 7.1 GPA</span></li>
       </ul>
       <ul class="ls rv">
-        <li><b>Telugu · Hindi · English</b><span>Languages</span></li>
-        <li><b>Football · Cricket</b><span>Sports Interests</span></li>
-        <li><b>Cinematography · Filmmaking · Video Editing</b><span>Creative Interests</span></li>
+        <li><b>Languages</b><span>Telugu · Hindi · English</span></li>
+        <li><b>Interests</b><span>Football · Cricket · Cinematography · Filmmaking · Video Editing</span></li>
+        <li><b>Core Strengths</b><span>Project Coordination · Communication · Adaptability</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="contact" data-sec="CONTACT">
+  <section id="contact">
     <div class="sh rv"><h2>Contact</h2></div>
     <div class="big rv">
-      <div class="c-row">
-        <a href="mailto:shivakrishnavemula31@gmail.com"><small>EMAIL</small>shivakrishnavemula31@gmail.com</a>
-        <button class="copy-btn" data-copy="shivakrishnavemula31@gmail.com">Copy</button>
-      </div>
-      <div class="c-row">
-        <a href="tel:+919347907491"><small>PHONE</small>+91 93479 07491</a>
-        <button class="copy-btn" data-copy="+91 93479 07491">Copy</button>
-      </div>
-      <div class="c-row">
-        <a href="https://wa.me/919347907491" target="_blank" rel="noopener"><small>WHATSAPP</small>Message me</a>
-      </div>
+      <a href="mailto:shivakrishnavemula31@gmail.com"><small>EMAIL</small>shivakrishnavemula31@gmail.com</a>
+      <a href="tel:+919347907491"><small>PHONE</small>+91 93479 07491</a>
+      <a href="https://wa.me/919347907491" target="_blank" rel="noopener"><small>WHATSAPP</small>Message me</a>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Vemula Shiva Krishna · Civil Engineer</footer>
-
-<!-- Blueprint Project Modal -->
-<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <button class="modal-x" id="modalClose" aria-label="Close modal">✕</button>
-    <small id="modalMeta"></small>
-    <h3 id="modalTitle"></h3>
-    <p id="modalDesc"></p>
-    <h4>Key Engineering Focus</h4>
-    <ul id="modalPoints"></ul>
-    <h4>Tools &amp; Concepts</h4>
-    <div class="chips" id="modalTools"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast">Copied to clipboard</div>
+<footer>© 2026 Vemula Shiva Krishna · Civil Engineering Portfolio</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const bar = document.getElementById('bar');
-const elevVal = document.getElementById('elevVal');
-const secVal = document.getElementById('secVal');
-const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let pg = 0, draw = () => {};
-
-function upd() {
-  pg = Math.min(1, Math.max(0, scrollY / Math.max(1, document.body.scrollHeight - innerHeight)));
-  bar.style.transform = 'scaleX(' + pg + ')';
-  if (elevVal) elevVal.textContent = '+' + (pg * 32).toFixed(2) + 'm';
-  if (rm) draw();
+const hero=document.getElementById('hero'),bar=document.getElementById('bar');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let pg=0,draw=()=>{};
+function upd(){
+  pg=Math.min(1,Math.max(0,scrollY/Math.max(1,document.body.scrollHeight-innerHeight)));
+  bar.style.transform='scaleX('+pg+')';
+  if(rm)draw();
 }
-addEventListener('scroll', upd, { passive: true });
-upd();
+addEventListener('scroll',upd,{passive:true});upd();
+try{
+  const cv=document.getElementById('bg'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene();S.fog=new THREE.Fog(0x060A14,45,115);
+  const C=new THREE.PerspectiveCamera(48,1,.1,300);
+  const mat=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});
+  const mHot=mat(0x38BDF8,.95),mBlue=mat(0x0066FF,.85),mDim=mat(0x1E3A8A,.65);
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const mk=(pts,m)=>new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),m);
+  const box=(w,h,d,m)=>new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),m);
 
-/* Active nav & HUD section scroll-spy */
-const navLinks = [...document.querySelectorAll('#navlinks a')];
-const sections = [...document.querySelectorAll('main section')];
-const spy = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      const id = e.target.id;
-      secVal.textContent = e.target.dataset.sec || id.toUpperCase();
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-    }
-  });
-}, { rootMargin: '-35% 0px -55% 0px' });
-sections.forEach(s => spy.observe(s));
+  /* ground grid */
+  const G=new THREE.GridHelper(160,80,0x1D4ED8,0x0F172A);
+  G.material.transparent=true;G.material.opacity=.85;S.add(G);
 
-/* Three.js Interactive Wireframe Scene */
-try {
-  const cv = document.getElementById('bg');
-  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-  R.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const S = new THREE.Scene();
-  S.fog = new THREE.Fog(0x0A0A0A, 45, 120);
-  const C = new THREE.PerspectiveCamera(48, 1, .1, 300);
-
-  const mat = (c, o) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: o });
-  const mHot = mat(0xFF4D4D, .95), mRed = mat(0xD90429, .85), mDim = mat(0x8A1C2A, .55);
-  const V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const mk = (pts, m) => new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), m);
-  const box = (w, h, d, m) => new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)), m);
-
-  /* Ground Grid */
-  const G = new THREE.GridHelper(160, 80, 0x6A1A26, 0x2A1015);
-  G.material.transparent = true; G.material.opacity = .8; S.add(G);
-
-  /* RCC Building Frame */
-  const B = new THREE.Group(), bp = [], bc = [], bb = [], nx = 3, nz = 2, bw = 4, fh = 3.2, nf = 8;
-  for (let f = 0; f <= nf; f++) {
-    const y = f * fh;
-    for (let i = 0; i <= nx; i++) bp.push(V(i * bw, y, 0), V(i * bw, y, nz * bw));
-    for (let k = 0; k <= nz; k++) bp.push(V(0, y, k * bw), V(nx * bw, y, k * bw));
-    if (f < nf) for (let i = 0; i <= nx; i++) for (let k = 0; k <= nz; k++) bc.push(V(i * bw, y, k * bw), V(i * bw, y + fh, k * bw));
+  /* RCC building frame */
+  const B=new THREE.Group(),bp=[],bc=[],bb=[],nx=3,nz=2,bw=4,fh=3.2,nf=8;
+  for(let f=0;f<=nf;f++){
+    const y=f*fh;
+    for(let i=0;i<=nx;i++)bp.push(V(i*bw,y,0),V(i*bw,y,nz*bw));
+    for(let k=0;k<=nz;k++)bp.push(V(0,y,k*bw),V(nx*bw,y,k*bw));
+    if(f<nf)for(let i=0;i<=nx;i++)for(let k=0;k<=nz;k++)bc.push(V(i*bw,y,k*bw),V(i*bw,y+fh,k*bw));
   }
-  for (let f = 0; f < nf; f++) {
-    const y = f * fh;
-    for (let i = 0; i < nx; i++) (f + i) % 2 ? bb.push(V((i + 1) * bw, y, 0), V(i * bw, y + fh, 0)) : bb.push(V(i * bw, y, 0), V((i + 1) * bw, y + fh, 0));
-    for (let k = 0; k < nz; k++) (f + k) % 2 ? bb.push(V(0, y, (k + 1) * bw), V(0, y + fh, k * bw)) : bb.push(V(0, y, k * bw), V(0, y + fh, (k + 1) * bw));
+  for(let f=0;f<nf;f++){
+    const y=f*fh;
+    for(let i=0;i<nx;i++)(f+i)%2?bb.push(V((i+1)*bw,y,0),V(i*bw,y+fh,0)):bb.push(V(i*bw,y,0),V((i+1)*bw,y+fh,0));
+    for(let k=0;k<nz;k++)(f+k)%2?bb.push(V(0,y,(k+1)*bw),V(0,y+fh,k*bw)):bb.push(V(0,y,k*bw),V(0,y+fh,(k+1)*bw));
   }
-  B.add(mk(bp, mRed), mk(bc, mHot), mk(bb, mDim)); B.position.set(-4, 0, -4); S.add(B);
+  B.add(mk(bp,mBlue),mk(bc,mHot),mk(bb,mDim));B.position.set(-4,0,-4);S.add(B);
 
-  /* Tower Crane */
-  const K = new THREE.Group(), kp = [], mh = 34, ms = 1.2, sg = 2, c4 = [[0, 0], [ms, 0], [ms, ms], [0, ms]];
-  c4.forEach(a => kp.push(V(a[0], 0, a[1]), V(a[0], mh, a[1])));
-  for (let y = 0; y <= mh; y += sg) {
-    for (let i = 0; i < 4; i++) {
-      const a = c4[i], b = c4[(i + 1) % 4];
-      kp.push(V(a[0], y, a[1]), V(b[0], y, b[1]));
-      if (y < mh) kp.push(V(a[0], y, a[1]), V(b[0], y + sg, b[1]));
-    }
+  /* tower crane */
+  const K=new THREE.Group(),kp=[],mh=34,ms=1.2,sg=2,c4=[[0,0],[ms,0],[ms,ms],[0,ms]];
+  c4.forEach(a=>kp.push(V(a[0],0,a[1]),V(a[0],mh,a[1])));
+  for(let y=0;y<=mh;y+=sg)for(let i=0;i<4;i++){
+    const a=c4[i],b=c4[(i+1)%4];
+    kp.push(V(a[0],y,a[1]),V(b[0],y,b[1]));
+    if(y<mh)kp.push(V(a[0],y,a[1]),V(b[0],y+sg,b[1]));
   }
-  K.add(mk(kp, mHot));
-  const J = new THREE.Group(), jp = [], jd = [];
-  jp.push(V(-9, 0, 0), V(26, 0, 0), V(0, 1.2, .6), V(26, 1.2, .6), V(0, 1.2, -.6), V(26, 1.2, -.6));
-  for (let x = 0; x < 26; x += 2) for (const z of [.6, -.6]) jp.push(V(x, 0, 0), V(x + 1, 1.2, z), V(x + 1, 1.2, z), V(x + 2, 0, 0));
-  jp.push(V(-.6, 0, 0), V(0, 7, 0), V(.6, 0, 0), V(0, 7, 0));
-  jd.push(V(0, 7, 0), V(26, 0, 0), V(0, 7, 0), V(-9, 0, 0), V(18, 0, 0), V(18, -14, 0));
-  J.add(mk(jp, mHot), mk(jd, mDim));
-  const cw = box(2, 1.6, 1.4, mRed); cw.position.set(-8, -.8, 0); J.add(cw);
-  const ld = box(1.8, 1, 1.8, mRed); ld.position.set(18, -14.5, 0); J.add(ld);
-  J.position.set(ms / 2, mh, ms / 2); K.add(J); K.position.set(-13, 0, -1); S.add(K);
+  K.add(mk(kp,mHot));
+  const J=new THREE.Group(),jp=[],jd=[];
+  jp.push(V(-9,0,0),V(26,0,0),V(0,1.2,.6),V(26,1.2,.6),V(0,1.2,-.6),V(26,1.2,-.6));
+  for(let x=0;x<26;x+=2)for(const z of[.6,-.6])jp.push(V(x,0,0),V(x+1,1.2,z),V(x+1,1.2,z),V(x+2,0,0));
+  jp.push(V(-.6,0,0),V(0,7,0),V(.6,0,0),V(0,7,0));
+  jd.push(V(0,7,0),V(26,0,0),V(0,7,0),V(-9,0,0),V(18,0,0),V(18,-14,0));
+  J.add(mk(jp,mHot),mk(jd,mDim));
+  const cw=box(2,1.6,1.4,mBlue);cw.position.set(-8,-.8,0);J.add(cw);
+  const ld=box(1.8,1,1.8,mBlue);ld.position.set(18,-14.5,0);J.add(ld);
+  J.position.set(ms/2,mh,ms/2);K.add(J);K.position.set(-13,0,-1);S.add(K);
 
-  /* Arch Bridge */
-  const Br = new THREE.Group(), bq = [], bs = [], L = 18, top = x => 6 + 5 * (1 - (x / L) ** 2);
-  for (const z of [0, 5]) {
-    bq.push(V(-L, 6, z), V(L, 6, z));
-    for (let x = -L; x < L; x += 4) bq.push(V(x, top(x), z), V(x + 4, top(x + 4), z));
-    for (let x = -L; x <= L; x += 4) { bq.push(V(x, 6, z), V(x, top(x), z)); if (x < L) bs.push(V(x, 6, z), V(x + 4, top(x + 4), z)); }
+  /* arch (bowstring) bridge */
+  const Br=new THREE.Group(),bq=[],bs=[],L=18,top=x=>6+5*(1-(x/L)**2);
+  for(const z of[0,5]){
+    bq.push(V(-L,6,z),V(L,6,z));
+    for(let x=-L;x<L;x+=4)bq.push(V(x,top(x),z),V(x+4,top(x+4),z));
+    for(let x=-L;x<=L;x+=4){bq.push(V(x,6,z),V(x,top(x),z));if(x<L)bs.push(V(x,6,z),V(x+4,top(x+4),z));}
   }
-  for (let x = -L; x <= L; x += 4) bs.push(V(x, 6, 0), V(x, 6, 5), V(x, top(x), 0), V(x, top(x), 5));
-  for (const x of [-L, 0, L]) for (const z of [0, 5]) bq.push(V(x, 0, z), V(x, 6, z));
-  for (const x of [-L, 0, L]) bs.push(V(x, 0, 0), V(x, 0, 5), V(x, 3, 0), V(x, 3, 5), V(x, 0, 0), V(x, 6, 5), V(x, 0, 5), V(x, 6, 0));
-  Br.add(mk(bq, mRed), mk(bs, mDim)); Br.position.set(0, 0, -24); S.add(Br);
+  for(let x=-L;x<=L;x+=4)bs.push(V(x,6,0),V(x,6,5),V(x,top(x),0),V(x,top(x),5));
+  for(const x of[-L,0,L])for(const z of[0,5])bq.push(V(x,0,z),V(x,6,z));
+  for(const x of[-L,0,L])bs.push(V(x,0,0),V(x,0,5),V(x,3,0),V(x,3,5),V(x,0,0),V(x,6,5),V(x,0,5),V(x,6,0));
+  Br.add(mk(bq,mBlue),mk(bs,mDim));Br.position.set(0,0,-24);S.add(Br);
 
-  /* Interactive Camera State */
-  let t = 0, last = performance.now(), paused = false, camMode = 'auto';
-  let drag = false, px = 0, py = 0, yawOff = 0, pitchOff = 0;
-  const targetLook = new THREE.Vector3(0, 12, -8);
-  const currLook = new THREE.Vector3(0, 12, -8);
-
-  const presets = {
-    frame: { a: .55, r: 34, y: 15, look: [2, 12, 0] },
-    crane: { a: -.8, r: 42, y: 31, look: [-10, 24, -1] },
-    bridge: { a: .35, r: 38, y: 11, look: [0, 6, -22] }
-  };
-
-  /* Pointer orbit on canvas */
-  cv.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; });
-  addEventListener('pointermove', e => {
-    if (!drag) return;
-    yawOff -= (e.clientX - px) * 0.006;
-    pitchOff = Math.max(-0.4, Math.min(0.6, pitchOff + (e.clientY - py) * 0.005));
-    px = e.clientX; py = e.clientY;
-  });
-  addEventListener('pointerup', () => drag = false);
-
-  document.querySelectorAll('[data-cam]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-cam]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      camMode = btn.dataset.cam;
-      yawOff = 0; pitchOff = 0;
-    });
-  });
-
-  const pauseBtn = document.getElementById('pauseBtn');
-  pauseBtn.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.textContent = paused ? 'Resume Jib' : 'Pause Jib';
-    pauseBtn.classList.toggle('active', paused);
-  });
-
-  function size() {
-    const w = innerWidth, h = innerHeight;
-    R.setSize(w, h, false);
-    C.aspect = w / h;
-    if (w > 720) C.setViewOffset(w, h, -w * .16, 0, w, h);
-    else C.clearViewOffset();
+  /* camera + loop */
+  let t=0,last=performance.now();
+  function size(){
+    const w=innerWidth,h=innerHeight;
+    R.setSize(w,h,false);C.aspect=w/h;
+    if(w>720)C.setViewOffset(w,h,-w*.18,0,w,h);else C.clearViewOffset();
     C.updateProjectionMatrix();
   }
-
-  draw = () => {
-    let a, r, y;
-    if (camMode === 'auto') {
-      a = .7 + t * .045 + pg * 2.4 + yawOff;
-      r = 50 - pg * 8;
-      y = 13 + pg * 10 + Math.sin(t * .2) * 1.5 + pitchOff * 22;
-      targetLook.set(0, 12, -8);
-    } else {
-      const p = presets[camMode];
-      a = p.a + yawOff + Math.sin(t * .12) * .08;
-      r = p.r;
-      y = p.y + pitchOff * 20;
-      targetLook.set(p.look[0], p.look[1], p.look[2]);
-    }
-    currLook.lerp(targetLook, 0.06);
-    C.position.set(currLook.x + Math.sin(a) * r, y, currLook.z + Math.cos(a) * r);
-    C.lookAt(currLook);
-    if (!paused) J.rotation.y = Math.sin(t * .18) * .7;
-    R.render(S, C);
+  draw=()=>{
+    const a=.7+t*.05+pg*2.4,r=50-pg*8;
+    C.position.set(Math.sin(a)*r,13+pg*10+Math.sin(t*.2)*1.5,Math.cos(a)*r-8);
+    C.lookAt(0,12,-8);
+    J.rotation.y=Math.sin(t*.18)*.7;
+    R.render(S,C);
   };
+  function loop(n){t+=(n-last)/1000;last=n;draw();requestAnimationFrame(loop)}
+  size();addEventListener('resize',()=>{size();draw()});
+  if(rm)draw();else requestAnimationFrame(loop);
+}catch(e){document.getElementById('bg').style.display='none'}
 
-  function loop(n) {
-    t += (n - last) / 1000;
-    last = n;
-    draw();
-    requestAnimationFrame(loop);
-  }
-  size();
-  addEventListener('resize', () => { size(); draw(); });
-  if (rm) draw(); else requestAnimationFrame(loop);
-} catch (e) {
-  document.getElementById('bg').style.display = 'none';
-}
-
-/* Spotlight & 3D Tilt on Cards */
-document.querySelectorAll('.card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    card.style.setProperty('--mx', x + 'px');
-    card.style.setProperty('--my', y + 'px');
-    if (!rm) {
-      const rx = ((y / r.height) - .5) * -5;
-      const ry = ((x / r.width) - .5) * 5;
-      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-    }
-  });
-  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-});
-
-/* Toolkit Filter Tabs */
-document.querySelectorAll('[data-skill-filter]').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('[data-skill-filter]').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    const f = tab.dataset.skillFilter;
-    document.querySelectorAll('#skillCards .card').forEach(c => {
-      c.classList.toggle('hidden', f !== 'all' && c.dataset.skillCat !== f);
-    });
-  });
-});
-
-/* Project Filter Tabs */
-document.querySelectorAll('[data-proj-filter]').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('[data-proj-filter]').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    const f = tab.dataset.projFilter;
-    document.querySelectorAll('#projCards .card').forEach(c => {
-      c.classList.toggle('hidden', f !== 'all' && c.dataset.projCat !== f);
-    });
-  });
-});
-
-/* Project Blueprint Modal Data */
-const projData = {
-  ewaste: {
-    meta: 'TEAM OF 5 · 3 MONTHS · CONCRETE TECHNOLOGY',
-    title: 'Partial Replacement of Aggregates by Electronic Waste',
-    desc: 'Investigated the use of recycled electronic waste as partial aggregate replacement in concrete, focusing on sustainable construction practices while considering strength and durability performance.',
-    points: [
-      'Evaluated e-waste as an alternative coarse aggregate to reduce natural quarry depletion.',
-      'Assessed fresh concrete workability alongside compressive strength and durability behavior.',
-      'Explored sustainable waste-management applications in structural and non-structural concrete mixes.'
-    ],
-    tools: ['Concrete Technology', 'Mix Proportioning', 'Material Testing', 'Sustainable Construction']
-  },
-  greenroof: {
-    meta: 'TEAM OF 3 · 4 MONTHS · SUSTAINABILITY',
-    title: 'Green Roof Building',
-    desc: 'Studied green roof systems for improved energy efficiency, reduced heat absorption, rainwater management and sustainable urban development.',
-    points: [
-      'Analyzed multi-layer roof assemblies including waterproofing, drainage, filter fabric, and growing media.',
-      'Examined thermal insulation benefits to cut indoor heat gain and lower cooling loads.',
-      'Investigated stormwater retention capacity to reduce peak urban runoff.'
-    ],
-    tools: ['Sustainable Construction', 'Thermal Analysis', 'Rainwater Management', 'Urban Planning']
-  },
-  water: {
-    meta: 'TEAM OF 4 · 4 MONTHS · HYDRAULICS & INFRASTRUCTURE',
-    title: 'Water Distribution System',
-    desc: 'Planned a potable water distribution network by estimating water demand, developing pipeline layouts, determining pipe sizes and considering pressure requirements for efficient supply.',
-    points: [
-      'Estimated per-capita and peak potable water demand for the target service area.',
-      'Drafted distribution pipeline layouts optimizing network loops and hydraulic efficiency.',
-      'Determined pipe diameters and residual pressure requirements for reliable end-user supply.'
-    ],
-    tools: ['Water Distribution Planning', 'AutoCAD', 'Hydraulic Design', 'Surveying']
-  }
-};
-
-const modalBg = document.getElementById('modalBg');
-const openModal = id => {
-  const d = projData[id];
-  if (!d) return;
-  document.getElementById('modalMeta').textContent = d.meta;
-  document.getElementById('modalTitle').textContent = d.title;
-  document.getElementById('modalDesc').textContent = d.desc;
-  document.getElementById('modalPoints').innerHTML = d.points.map(p => `<li>${p}</li>`).join('');
-  document.getElementById('modalTools').innerHTML = d.tools.map(t => `<span class="chip">${t}</span>`).join('');
-  modalBg.classList.add('open');
-};
-document.querySelectorAll('.card.proj').forEach(c => {
-  c.addEventListener('click', () => openModal(c.dataset.id));
-  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(c.dataset.id); } });
-});
-document.getElementById('modalClose').addEventListener('click', () => modalBg.classList.remove('open'));
-modalBg.addEventListener('click', e => { if (e.target === modalBg) modalBg.classList.remove('open'); });
-addEventListener('keydown', e => { if (e.key === 'Escape') modalBg.classList.remove('open'); });
-
-/* Click-to-Copy Contact + Toast */
-const toast = document.getElementById('toast');
-let toastTimer;
-document.querySelectorAll('[data-copy]').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy);
-      toast.textContent = 'Copied: ' + btn.dataset.copy;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    } catch {
-      toast.textContent = 'Copy manually: ' + btn.dataset.copy;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-  });
-});
-
-/* Scroll Reveal & Number Counters */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) {
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
     e.target.classList.add('on');
-    e.target.querySelectorAll('[data-n]').forEach(c => {
-      const to = +c.dataset.n, d = +c.dataset.d || 0, st = performance.now();
-      (function f(n) {
-        const k = Math.min(1, (n - st) / 1400);
-        c.textContent = (to * k).toFixed(d);
-        if (k < 1) requestAnimationFrame(f);
+    e.target.querySelectorAll('[data-n]').forEach(c=>{
+      const to=+c.dataset.n,d=+c.dataset.d||0,st=performance.now();
+      (function f(n){
+        const k=Math.min(1,(n-st)/1400);
+        c.textContent=(to*k).toFixed(d);
+        if(k<1)requestAnimationFrame(f);
       })(st);
     });
     io.unobserve(e.target);
   }
-}), { threshold: .15 });
-document.querySelectorAll('.rv').forEach((e, i) => {
-  e.style.transitionDelay = (i % 3) * .08 + 's';
-  io.observe(e);
-});
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
 </script>
 </body>
 </html>
