@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vemula Shiva Krishna – Civil Engineer</title>
+<meta name="description" content="Portfolio website of Vemula Shiva Krishna, a Civil Engineering undergraduate. Featuring a 3D wireframe of a building frame, tower crane, and arch bridge, along with skills, projects, certifications, education, and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0A0A0A;--bk2:#161616;--rd:#D90429;--gd:#FF4D4D;--wh:#F5F5F5;--mu:#9C9C9C;--ln:#2C2C2C;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+html{background:var(--bk)}body{margin:0;background:transparent;color:var(--wh);font:400 1rem/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;line-height:1;margin:0}
+a{color:inherit}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--rd),var(--gd));transform:scaleX(0);transform-origin:0 50%;z-index:50}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.25rem;background:linear-gradient(#0A0A0AEE,#0A0A0A00)}
+nav b{font-family:Oswald,sans-serif;letter-spacing:.15em;color:var(--gd)}
+nav div{display:flex;gap:1.25rem;font-size:.85rem}
+nav a{text-decoration:none;color:var(--mu)}nav a:hover{color:var(--gd)}
+@media(max-width:44rem){nav div a:nth-child(n+4){display:none}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.mq,main,footer{position:relative;z-index:1}
+.hero{height:145vh;position:relative;z-index:1}
+.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr;align-items:center;padding:0 5vw;overflow:hidden}
+.stick::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0AE6 0,#0A0A0A80 45%,transparent 80%),repeating-linear-gradient(0deg,transparent 0 59px,#ffffff07 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,#ffffff07 59px 60px)}
+.tag{color:var(--gd);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
+h1{font-size:clamp(3rem,10vw,8rem);font-weight:700;margin:1rem 0}
+h1 span{color:transparent;-webkit-text-stroke:2px var(--gd)}
+.lead{max-width:32rem;color:var(--mu);font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{padding:.8rem 1.5rem;border:1.5px solid var(--gd);text-decoration:none;font-family:Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;transition:.3s}
+.btn.f{background:var(--rd);border-color:var(--rd)}.btn:hover{background:var(--gd);color:#000;border-color:var(--gd);transform:translateY(-3px)}
+.hl{position:relative;z-index:1}
+.hint{position:absolute;bottom:1.5rem;left:50%;translate:-50% 0;color:var(--mu);font-size:.75rem;letter-spacing:.3em;animation:b 2s infinite;z-index:2}
+@keyframes b{50%{translate:-50% 8px}}
+@media(max-width:44rem){.stick{padding-top:5rem}}
+main section{background:#0A0A0AC4;padding:6rem 5vw;border-top:1px solid var(--ln);max-width:78rem;margin:0 auto}
+.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem}
+.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gd),transparent)}
+h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:700}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+@media(max-width:44rem){.two{grid-template-columns:1fr}}
+.ab p{font-size:1.15rem;color:#D2D2D2;margin-top:0;max-width:44rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin-top:2rem}
+.stat{border:1px solid var(--ln);padding:1.25rem;background:var(--bk2)}
+.stat b{display:block;font:700 2.8rem Oswald,sans-serif;color:var(--gd)}.stat span{color:var(--mu);font-size:.85rem}
+.mq{overflow:hidden;border-block:1px solid var(--ln);padding:1rem 0;background:var(--bk2)}
+.mq div{display:flex;gap:3rem;width:max-content;animation:m 30s linear infinite;font:600 1.3rem Oswald,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--mu)}
+.mq em{color:var(--rd);font-style:normal}
+@keyframes m{to{transform:translateX(-50%)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{border:1px solid var(--ln);padding:1.75rem;background:var(--bk2);transition:.4s}
+.card:hover{border-color:var(--gd);transform:translateY(-6px);box-shadow:0 12px 40px #D9042944}
+.card small{color:var(--rd);font:700 .9rem Oswald,sans-serif;letter-spacing:.2em}
+.card h3{font-size:1.35rem;margin:.6rem 0;color:var(--gd)}.card p{margin:0;color:var(--mu)}
+.ls{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.ls li{padding:1rem 1.25rem;border-left:3px solid var(--rd);background:var(--bk2)}
+.ls b{display:block;color:var(--gd)}.ls span{color:var(--mu);font-size:.9rem}
+.big{font:700 clamp(1.4rem,5vw,3rem) Oswald,sans-serif;text-transform:uppercase;word-break:break-word}
+.big a{text-decoration:none;display:block;border-bottom:1px solid var(--ln);padding:.8rem 0;transition:.3s}
+.big a:hover{color:var(--gd);padding-left:1rem}
+.big small{display:block;color:var(--rd);font-size:.8rem;letter-spacing:.3em}
+footer{background:#0A0A0A;text-align:center;padding:3rem 1rem;color:var(--mu);font-size:.85rem;border-top:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq div,.hint{animation:none}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="bar" id="bar"></div>
+<nav><b>VSK</b><div><a href="#about">About</a><a href="#skills">Toolkit</a><a href="#work">Projects</a><a href="#cert">Credentials</a><a href="#edu">Education</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="hero"><div class="stick">
+<div class="hl"><div class="tag">Civil Engineer · B.Tech Pursuing 2027 · KPRIT</div>
+<h1>Vemula<br><span>Shiva Krishna</span></h1>
+<p class="lead">Civil engineering undergraduate with hands-on exposure to surveying, sustainable construction, and civil design tools.</p>
+<div class="cta"><a class="btn f" href="#work">See my projects</a><a class="btn" href="#contact">Get in touch</a></div></div>
+<div class="hint">SCROLL</div></div></header>
+<div class="mq"><div><span>AutoCAD</span><em>◆</em><span>Civil 3D</span><em>◆</em><span>QGIS</span><em>◆</em><span>SketchUp</span><em>◆</em><span>STAAD Pro</span><em>◆</em><span>Surveying</span><em>◆</em><span>RCC</span><em>◆</em><span>Structural Analysis</span><em>◆</em><span>AutoCAD</span><em>◆</em><span>Civil 3D</span><em>◆</em><span>QGIS</span><em>◆</em><span>SketchUp</span><em>◆</em><span>STAAD Pro</span><em>◆</em><span>Surveying</span><em>◆</em><span>RCC</span><em>◆</em><span>Structural Analysis</span><em>◆</em></div></div>
+<main>
+<section id="about"><div class="sh rv"><h2>About</h2></div>
+<div class="ab"><p class="rv">Motivated Civil Engineering undergraduate with a Diploma in Civil Engineering and hands-on exposure to engineering surveying, infrastructure planning, sustainable construction, and civil design tools. Proficient in AutoCAD, Civil 3D, QGIS, SketchUp and STAAD Pro, with academic project experience in concrete technology, green building systems and water distribution networks. Demonstrates strong analytical thinking, technical problem-solving, teamwork and a practical approach to construction and infrastructure engineering.</p>
+<div class="stats rv"><div class="stat"><b data-n="8.09" data-d="2">0</b><span>Diploma CGPA</span></div><div class="stat"><b data-n="7.1" data-d="1">0</b><span>CBSE GPA</span></div><div class="stat"><b data-n="3">0</b><span>Academic Projects</span></div><div class="stat"><b data-n="4">0</b><span>Certificates &amp; Training</span></div></div></div></section>
+<section id="skills"><div class="sh rv"><h2>Toolkit</h2></div>
+<div class="cards rv">
+<div class="card"><h3>Technical Skills</h3><p>AutoCAD · SketchUp · QGIS · Civil 3D · STAAD Pro · MS Office · Canva · DaVinci Resolve</p></div>
+<div class="card"><h3>Core Competencies</h3><p>Engineering Surveying · Concrete Technology · Sustainable Construction · Water Distribution Planning · Structural Analysis · RCC</p></div>
+<div class="card"><h3>Core Strengths</h3><p>Technical Problem Solving · Analytical Thinking · Team Collaboration · Communication · Project Coordination · Adaptability · Attention to Detail</p></div>
+</div></section>
+<section id="work"><div class="sh rv"><h2>Projects</h2></div>
+<div class="cards">
+<div class="card rv"><small>TEAM OF 5 · 3 MONTHS</small><h3>Partial Replacement of Aggregates by Electronic Waste</h3><p>Investigated the use of recycled electronic waste as partial aggregate replacement in concrete, focusing on sustainable construction practices while considering strength and durability performance.</p></div>
+<div class="card rv"><small>TEAM OF 3 · 4 MONTHS</small><h3>Green Roof Building</h3><p>Studied green roof systems for improved energy efficiency, reduced heat absorption, rainwater management and sustainable urban development.</p></div>
+<div class="card rv"><small>TEAM OF 4 · 4 MONTHS</small><h3>Water Distribution System</h3><p>Planned a potable water distribution network by estimating water demand, developing pipeline layouts, determining pipe sizes and considering pressure requirements for efficient supply.</p></div>
+</div></section>
+<section id="cert"><div class="sh rv"><h2>Credentials &amp; Training</h2></div>
+<div class="two">
+<ul class="ls rv">
+<li><b>Industrial Trainee — Panchayat Raj Office, Kothagudem</b><span>Industrial Training Certificate</span></li>
+<li><b>Learn by Doing on Engineering Surveying</b><span>Workshop Certificate</span></li>
+<li><b>QGIS &amp; AutoCAD Civil 3D Design</b><span>Training Certificate</span></li>
+<li><b>Civil Explorers Event, SHILP 3.0</b><span>Certificate of Merit · ACE Engineering College</span></li>
+</ul>
+<ul class="ls rv">
+<li><b>Cinematographer &amp; Video Editor</b><span>Vistalensers (Pocket Lens Studio) — Managed planning, visual execution, editing, color grading and collaborative production workflows across multiple short-film projects.</span></li>
+<li><b>Best Short Film Making Award</b><span>Shortlisted in multiple short film competitions</span></li>
+<li><b>Khelo KPRIT Football Champions</b><span>District-Level Football Tournament — Certificate of Participation</span></li>
+</ul>
+</div></section>
+<section id="edu"><div class="sh rv"><h2>Education</h2></div>
+<div class="two">
+<ul class="ls rv">
+<li><b>B.Tech in Civil Engineering · Pursuing, 2027</b><span>Kommuri Prathap Reddy Institute of Technology</span></li>
+<li><b>Diploma in Civil Engineering · 2024</b><span>Govt. Polytechnic Kothagudem · 8.09 CGPA</span></li>
+<li><b>CBSE · 2021</b><span>SR Prime School · 7.1 GPA</span></li>
+</ul>
+<ul class="ls rv">
+<li><b>Telugu · Hindi · English</b><span>Languages</span></li>
+<li><b>Football · Cricket</b><span>Sports Interests</span></li>
+<li><b>Cinematography · Filmmaking · Video Editing</b><span>Creative Interests</span></li>
+</ul>
+</div></section>
+<section id="contact"><div class="sh rv"><h2>Contact</h2></div>
+<div class="big rv"><a href="mailto:shivakrishnavemula31@gmail.com"><small>EMAIL</small>shivakrishnavemula31@gmail.com</a><a href="tel:+919347907491"><small>PHONE</small>+91 93479 07491</a><a href="https://wa.me/919347907491" target="_blank" rel="noopener"><small>WHATSAPP</small>Message me</a></div></section>
+</main>
+<footer>© 2026 Vemula Shiva Krishna · Civil Engineer</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const hero=document.getElementById('hero'),bar=document.getElementById('bar');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let pg=0,draw=()=>{};
+function upd(){pg=Math.min(1,Math.max(0,scrollY/Math.max(1,document.body.scrollHeight-innerHeight)));
+bar.style.transform='scaleX('+pg+')';if(rm)draw()}
+addEventListener('scroll',upd,{passive:true});upd();
+try{
+const cv=document.getElementById('bg'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x0A0A0A,45,115);
+const C=new THREE.PerspectiveCamera(48,1,.1,300);
+const mat=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});
+const mHot=mat(0xFF4D4D,.95),mRed=mat(0xD90429,.85),mDim=mat(0x8A1C2A,.6);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const mk=(pts,m)=>new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),m);
+const box=(w,h,d,m)=>new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),m);
+/* ground grid */
+const G=new THREE.GridHelper(160,80,0x6A1A26,0x2A1015);G.material.transparent=true;G.material.opacity=.8;S.add(G);
+/* RCC building frame */
+const B=new THREE.Group(),bp=[],bc=[],bb=[],nx=3,nz=2,bw=4,fh=3.2,nf=8;
+for(let f=0;f<=nf;f++){const y=f*fh;
+ for(let i=0;i<=nx;i++)bp.push(V(i*bw,y,0),V(i*bw,y,nz*bw));
+ for(let k=0;k<=nz;k++)bp.push(V(0,y,k*bw),V(nx*bw,y,k*bw));
+ if(f<nf)for(let i=0;i<=nx;i++)for(let k=0;k<=nz;k++)bc.push(V(i*bw,y,k*bw),V(i*bw,y+fh,k*bw));}
+for(let f=0;f<nf;f++){const y=f*fh;
+ for(let i=0;i<nx;i++)(f+i)%2?bb.push(V((i+1)*bw,y,0),V(i*bw,y+fh,0)):bb.push(V(i*bw,y,0),V((i+1)*bw,y+fh,0));
+ for(let k=0;k<nz;k++)(f+k)%2?bb.push(V(0,y,(k+1)*bw),V(0,y+fh,k*bw)):bb.push(V(0,y,k*bw),V(0,y+fh,(k+1)*bw));}
+B.add(mk(bp,mRed),mk(bc,mHot),mk(bb,mDim));B.position.set(-4,0,-4);S.add(B);
+/* tower crane */
+const K=new THREE.Group(),kp=[],mh=34,ms=1.2,sg=2,c4=[[0,0],[ms,0],[ms,ms],[0,ms]];
+c4.forEach(a=>kp.push(V(a[0],0,a[1]),V(a[0],mh,a[1])));
+for(let y=0;y<=mh;y+=sg)for(let i=0;i<4;i++){const a=c4[i],b=c4[(i+1)%4];kp.push(V(a[0],y,a[1]),V(b[0],y,b[1]));if(y<mh)kp.push(V(a[0],y,a[1]),V(b[0],y+sg,b[1]));}
+K.add(mk(kp,mHot));
+const J=new THREE.Group(),jp=[],jd=[];
+jp.push(V(-9,0,0),V(26,0,0),V(0,1.2,.6),V(26,1.2,.6),V(0,1.2,-.6),V(26,1.2,-.6));
+for(let x=0;x<26;x+=2)for(const z of[.6,-.6])jp.push(V(x,0,0),V(x+1,1.2,z),V(x+1,1.2,z),V(x+2,0,0));
+jp.push(V(-.6,0,0),V(0,7,0),V(.6,0,0),V(0,7,0));
+jd.push(V(0,7,0),V(26,0,0),V(0,7,0),V(-9,0,0),V(18,0,0),V(18,-14,0));
+J.add(mk(jp,mHot),mk(jd,mDim));
+const cw=box(2,1.6,1.4,mRed);cw.position.set(-8,-.8,0);J.add(cw);
+const ld=box(1.8,1,1.8,mRed);ld.position.set(18,-14.5,0);J.add(ld);
+J.position.set(ms/2,mh,ms/2);K.add(J);K.position.set(-13,0,-1);S.add(K);
+/* arch (bowstring) bridge */
+const Br=new THREE.Group(),bq=[],bs=[],L=18,top=x=>6+5*(1-(x/L)**2);
+for(const z of[0,5]){bq.push(V(-L,6,z),V(L,6,z));
+ for(let x=-L;x<L;x+=4)bq.push(V(x,top(x),z),V(x+4,top(x+4),z));
+ for(let x=-L;x<=L;x+=4){bq.push(V(x,6,z),V(x,top(x),z));if(x<L)bs.push(V(x,6,z),V(x+4,top(x+4),z));}}
+for(let x=-L;x<=L;x+=4)bs.push(V(x,6,0),V(x,6,5),V(x,top(x),0),V(x,top(x),5));
+for(const x of[-L,0,L])for(const z of[0,5])bq.push(V(x,0,z),V(x,6,z));
+for(const x of[-L,0,L])bs.push(V(x,0,0),V(x,0,5),V(x,3,0),V(x,3,5),V(x,0,0),V(x,6,5),V(x,0,5),V(x,6,0));
+Br.add(mk(bq,mRed),mk(bs,mDim));Br.position.set(0,0,-24);S.add(Br);
+/* camera + loop */
+let t=0,last=performance.now();
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;
+ if(w>720)C.setViewOffset(w,h,-w*.18,0,w,h);else C.clearViewOffset();C.updateProjectionMatrix()}
+draw=()=>{const a=.7+t*.05+pg*2.4,r=50-pg*8;
+ C.position.set(Math.sin(a)*r,13+pg*10+Math.sin(t*.2)*1.5,Math.cos(a)*r-8);C.lookAt(0,12,-8);
+ J.rotation.y=Math.sin(t*.18)*.7;R.render(S,C)};
+function loop(n){t+=(n-last)/1000;last=n;draw();requestAnimationFrame(loop)}
+size();addEventListener('resize',()=>{size();draw()});
+if(rm)draw();else requestAnimationFrame(loop);
+}catch(e){document.getElementById('bg').style.display='none'}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');
+e.target.querySelectorAll('[data-n]').forEach(c=>{const to=+c.dataset.n,d=+c.dataset.d||0,st=performance.now();
+(function f(n){const k=Math.min(1,(n-st)/1400);c.textContent=(to*k).toFixed(d);if(k<1)requestAnimationFrame(f)})(st)});
+io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
+</script>
+</body>
+</html>
